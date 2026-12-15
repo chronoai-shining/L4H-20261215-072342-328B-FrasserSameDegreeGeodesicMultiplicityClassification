@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 3$ and $K\\ge 1$ be integers, and assume that a finite symmetric $2$-$(v,k,1)$ design exists, where $v=k(k-1)+1$.",
+      "id": "admissible-design-parameters",
+      "lean_fragment": "  ∀ (v k K : ℕ) (I : Fin v → Fin v → Prop),\n    3 ≤ k → 0 < K → frasserSameDegree_IsDesign I k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The design has $v$ points and $v$ blocks. Every block has $k$ points, every point belongs to $k$ blocks, two distinct points share exactly one block, and two distinct blocks meet in exactly one point.",
+      "id": "symmetric-incidence-design",
+      "lean_fragment": "def frasserSameDegree_IsDesign {v : ℕ} (I : Fin v → Fin v → Prop) (k : ℕ) : Prop :=\n  v = k * (k - 1) + 1 ∧\n  (∀ p q, p ≠ q → ∃! b, I p b ∧ I q b) ∧\n  (∀ b c, b ≠ c → ∃! p, I p b ∧ I p c) ∧\n  (∀ p : Fin v, Nat.card {b : Fin v // I p b} = k) ∧\n  (∀ b : Fin v, Nat.card {p : Fin v // I p b} = k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In $G_K(\\mathcal D')$, replace each point by a clique of size $K$.",
+      "id": "flags-and-disjoint-vertex-set",
+      "lean_fragment": "abbrev frasserSameDegree_Flag {v : ℕ} (I : Fin v → Fin v → Prop) :=\n  {f : Fin v × Fin v // I f.1 f.2}\n\nabbrev frasserSameDegree_Vertex {v : ℕ} (I : Fin v → Fin v → Prop) (K : ℕ) :=\n  (Fin v × Fin K) ⊕ frasserSameDegree_Flag I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In $G_K(\\mathcal D')$, replace each point by a clique of size $K$.",
+      "id": "same-point-clique-edges",
+      "lean_fragment": "  | .inl x, .inl y => x.1 = y.1 ∧ x ≠ y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join each flag to all vertices of its point clique.",
+      "id": "point-to-flag-incidence-edges",
+      "lean_fragment": "  | .inl x, .inr f => x.1 = f.val.1\n  | .inr f, .inl x => x.1 = f.val.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join any two distinct flags in the same block. These are all the edges.",
+      "id": "same-block-flag-edges",
+      "lean_fragment": "abbrev frasserSameDegree_expansionAdj {v K : ℕ} {I : Fin v → Fin v → Prop} :\n    frasserSameDegree_Vertex I K → frasserSameDegree_Vertex I K → Prop\n  | .inl x, .inl y => x.1 = y.1 ∧ x ≠ y\n  | .inl x, .inr f => x.1 = f.val.1\n  | .inr f, .inl x => x.1 = f.val.1\n  | .inr f, .inr g => f.val.2 = g.val.2 ∧ f ≠ g\n\ndef frasserSameDegree_expansion {v : ℕ} (I : Fin v → Fin v → Prop) (K : ℕ) :\n    SimpleGraph (frasserSameDegree_Vertex I K) where\n  Adj := frasserSameDegree_expansionAdj\n  symm := ⟨by\n    rintro (x | f) (y | g) h\n    · exact ⟨h.1.symm, h.2.symm⟩\n    · exact h\n    · exact h\n    · exact ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨by rintro (x | f) h <;> exact h.2 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every finite connected simple graph $H$",
+      "id": "finite-connected-simple-input-graph",
+      "lean_fragment": "    ∀ (n : ℕ) (H : SimpleGraph (Fin n)),\n      H.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "regular of degree $k+K-1$",
+      "id": "degree",
+      "lean_fragment": "      (∀ x : Fin n, Nat.card {y : Fin n // H.Adj x y} = k + K - 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Maximum geodesic multiplicity is the maximum count of shortest paths over distinct nonadjacent pairs of vertices.",
+      "id": "distance-and-shortest-path-count",
+      "lean_fragment": "noncomputable def frasserSameDegree_geodesicCount {n : ℕ} (H : SimpleGraph (Fin n)) (x y : Fin n) : ℕ :=\n  Nat.card {w : H.Walk x y // ∀ w' : H.Walk x y, w.length ≤ w'.length}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equality to $K$ requires both the upper bound and a pair attaining it.",
+      "id": "exact-maximum-over-nonadjacent-pairs",
+      "lean_fragment": "def frasserSameDegree_HasMaximumMultiplicity {n : ℕ} (H : SimpleGraph (Fin n)) (K : ℕ) : Prop :=\n  (∀ x y, x ≠ y → ¬ H.Adj x y → frasserSameDegree_geodesicCount H x y ≤ K) ∧\n  (∃ x y, x ≠ y ∧ ¬ H.Adj x y ∧ frasserSameDegree_geodesicCount H x y = K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "isomorphic to the expanded flag graph $G_K(\\mathcal D')$ of some finite symmetric $2$-$(v,k,1)$ design $\\mathcal D'$?",
+      "id": "isomorphism-to-an-expansion",
+      "lean_fragment": "      ∃ J : Fin v → Fin v → Prop, frasserSameDegree_IsDesign J k ∧ Nonempty (H ≃g frasserSameDegree_expansion J K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $k$ and $K$ for which the construction is defined, is every finite connected simple graph $H$ that is regular of degree $k+K-1$ and has maximum geodesic multiplicity $K$ isomorphic to the expanded flag graph $G_K(\\mathcal D')$ of some finite symmetric $2$-$(v,k,1)$ design $\\mathcal D'$?",
+      "id": "exhaustion-and-negation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (v k K : ℕ) (I : Fin v → Fin v → Prop),\n    3 ≤ k → 0 < K → frasserSameDegree_IsDesign I k →\n    ∀ (n : ℕ) (H : SimpleGraph (Fin n)),\n      H.Connected →\n      (∀ x : Fin n, Nat.card {y : Fin n // H.Adj x y} = k + K - 1) →\n      frasserSameDegree_HasMaximumMultiplicity H K →\n      ∃ J : Fin v → Fin v → Prop, frasserSameDegree_IsDesign J k ∧ Nonempty (H ≃g frasserSameDegree_expansion J K)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-10665f5831944c4faf00c25f8fc7993b7f14508f",
+  "reading": {
+    "en": {
+      "contribution": "The question ranges over every pair of parameters for which the construction exists and every finite connected simple graph with the prescribed degree and exact maximum multiplicity. At block size three and expansion size one, the Petersen graph meets both numerical conditions. It has ten vertices, whereas every corresponding expansion has twenty-eight, so it refutes the claim.",
+      "credit": "Carlos E. Frasser gives the construction in Definition 3.1, establishes its properties in Theorem 4.1, and asks the exhaustion question in the third item of Section 6.4 on page 20 of arXiv:2612.17499v1. The counterexample computation comes from the source review.",
+      "motivation": "Frasser constructs regular graphs by replacing each point of a symmetric design with a clique. He asks whether the degree and the largest number of shortest paths joining distinct, nonadjacent vertices determine membership in that family.",
+      "statement": "For every $k$ and $K$ for which the construction is defined, is every finite connected simple graph $H$ that is regular of degree $k+K-1$ and has maximum geodesic multiplicity $K$ isomorphic to the expanded flag graph $G_K(\\mathcal D')$ of some finite symmetric $2$-$(v,k,1)$ design $\\mathcal D'$?",
+      "title": "Do clique-expanded flag graphs exhaust the regular graphs with the same degree and maximum geodesic multiplicity?"
+    },
+    "zh": {
+      "contribution": "题目遍历所有允许构造的参数，考察每个具有指定度数和精确最大重数的有限连通简单图。区组大小为三、展开大小为一时，Petersen 图满足这两项数值条件。它只有十个顶点，而相应展开图都有二十八个，因此全称命题为假。",
+      "credit": "Carlos E. Frasser 在 arXiv:2612.17499v1 的定义 3.1 给出构造，在定理 4.1 证明其性质，并在第 20 页第 6.4 节第三条提出穷尽性问题。反例的计算来自来源评审。",
+      "motivation": "Frasser 把对称设计中的每个点替换为一个团，构造出正则图。他问，知道顶点的度数和相异不邻顶点之间最短路条数的最大值，能否认出一个图是否属于这个构造族。",
+      "statement": "对构造有定义的每一组 $k$ 和 $K$，每个度数为 $k+K-1$ 的正则有限连通简单图 $H$ 若最大最短路重数为 $K$，是否都同构于某个有限对称 $2$-$(v,k,1)$ 设计 $\\mathcal D'$ 的展开旗图 $G_K(\\mathcal D')$？",
+      "title": "团展开旗图是否穷尽度数和最大最短路重数相同的正则图？"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-072342-328B-FrasserSameDegreeGeodesicMultiplicityClassification",
+  "review_scope": {
+    "boundary_cases": "K=1 即基础旗图，k=3 即最低区组大小。相邻对仅有一条最短路，非相邻对必须存在且达到 K。无设计参数时前件不成立。完全图与空图无法满足重数达到条件。",
+    "correspondence": {
+      "conclusion": "H 同构于某个同参数设计 J 的定义 3.1 展开图。证明目标回答“穷尽”，证明否定给出满足全部前件、与任意候选展开图均非同构的 H。",
+      "correspondence": "十二条逐字题面摘录与 Lean 片段均与第 4 版冻结文件连续匹配，各条审核记录附行号。README.md 第 1、5、9、13、17、19、21 行的英文题名、题面、来源、假设、作者、定位和归功均与管理详情相符。第 27 行的中文题面与管理详情及历史批准记录逐字一致，中文假设也与历史批准记录逐字一致。管理详情双语题名都问团展开旗图能否穷尽同度同重数的正则图，中文出处也定位于同一版本、章节和页码。逐项核对两种语言的有限性、连通性、简单性、正则性、设计存在、团展开三类边、重数的上界与达到，以及图同构见证。每种语言的题面有 9 处行内公式，假设有 12 处，合计 42 处。两种语言对应的公式内容及出现次数一致，中文依语序调整题面内部分公式的位置。所核公式包括 k 与 K 的取值、设计参数、v 的等式、H 的度数和 G_K 的同构结论。第 23 行标注历史稿的提交。",
+      "definitions": "定义 1.1 前定义距离和最短路，定义 1.1 给 K-geodetic 上界。定义 3.1（第 9–10 页）给顶点与三个边类。引理 2.1 给设计关联。定理 4.1(v) 给精确最大重数的比较量。 https://arxiv.org/pdf/2612.17499v1#page=1 https://arxiv.org/pdf/2612.17499v1#page=5 https://arxiv.org/pdf/2612.17499v1#page=9 https://arxiv.org/pdf/2612.17499v1#page=13",
+      "hypotheses": "取 k≥3、K≥1、v=k(k−1)+1，且存在相应有限对称 2-(v,k,1) 设计。H 为任意有限连通简单图，度数为 k+K−1，且在相异不邻端点上取得精确最大值 μ(H)=K。",
+      "reviewer": "site-review-UZnOATjiCxC1IFN9Ee-0cUBGFwHCX4Lt7UHO_aYbT1M",
+      "scope": "§6.4（印刷与 PDF 第 20 页）有四条未编号陈述，均承接“In particular, it does not prove that:”。\n第一条 “Every regular trigeodetic graph is a clique expansion of a projective-plane flag graph.” 涉及三最短路图的一般表示。本题只在第三条的度数与精确重数配对内量化，也允许 K=3。\n第二条 “Every regular 𝐾-geodetic graph has a BIBD representation.” 涉及一般 BIBD 表示。本站结论明确指定对称 λ=1 设计及定义 3.1 的展开。\n第三条 “The constructed graphs exhaust all possible regular graphs with the same degree and\n        geodesic multiplicity.” 收录。对存在设计的每一组 (v,k,K)，询问给定正则度数和精确最短路重数的图是否穷尽于所构造族。\n第四条 “The resulting graphs are distance-regular.” 涉及构造图的距离正则性。本站 H 的正则条件仅固定顶点度。 https://arxiv.org/pdf/2612.17499v1#page=20\n§6.5 的 Problem 1–5 另列于印刷与 PDF 第 21 页，以下范围均属于相邻条目。本记录的唯一来源条目是 §6.4 第三条。\nProblem 1 “Investigate whether other incidence structures with controlled pairwise intersections can produce\ngeodetic base graphs suitable for clique expansion.” 涉及其他关联结构和可展开的测地基础图。\nProblem 2 “Replace each point by a graph other than a complete graph. The objective would be to determine\nwhich replacement graphs preserve distance and permit a prescribed number of shortest-path lifts.” 涉及一般点替换图和距离保持。\nProblem 3 “Study the automorphism group of 𝐺𝐾 (𝒟) and determine the extent to which the automorphisms of\nthe underlying BIBD extend to automorphisms of the expanded graph.” 涉及自同构群与设计自同构的延拓。\nProblem 4 “Investigate vertex-connectivity, edge-connectivity, girth, and other structural properties of the\nconstructed families.” 涉及连通度、围长等构造图性质。固定档案标识 L4H-20261214-224145-27FB-ExpandedFlagGraphConnectivityAndGirth，登记的书面范围为 κ(G_K)=k、λ(G_K)=min(k+K−1,k(k−1))、girth(G_K)=3，并披露两项绑定仍未完成审计。\nProblem 5 “A particularly interesting question is whether the numerical parameters (𝑣, 𝑘, 𝜆, 𝐾) can be used to\nidentify structural restrictions on other regular 𝐾-geodetic graphs.” 涉及设计参数对其他图的一般结构限制。本站只判断一个已指定的候选族是否穷尽同度同重数图。 https://arxiv.org/pdf/2612.17499v1#page=21",
+      "source_statement": "Carlos E. Frasser, From Projective Planes to Symmetric Designs: Regular K-Geodetic Graphs via Clique-Expansion of Flag Graphs, arXiv:2612.17499v1 (2026)。§6.4 第三条（印刷及 PDF 第 20 页） “The constructed graphs exhaust all possible regular graphs with the same degree and\n        geodesic multiplicity.”。历史批准记录所载 PDF 的 SHA-256 为 c99a51b8ffbaafd097a0f574dbedea6c79c668af588df73b40d882697e429641。 https://arxiv.org/pdf/2612.17499v1#page=20"
+    },
+    "dependencies": "review-context.json 与 admin-current.json 的修订号均为 4，仓库 URL 与管理详情的原题号一致，README.md 与 Target.lean 链接均绑定到本次 sourceRevision。冻结 Target.lean 与 admin-current.json 中的 content.leanStatement、correction-request.json 中的 changes.leanStatement 字节一致。校正请求以 revision 2 提交，沿用 revision 1 的已批准稿的 sourceRevision 与 targetDigest。从当前 Target.lean 第 35 行移除唯一新增的 noncomputable 前缀及其后一个空格，所得 SHA-256 与历史批准记录和校正请求的旧 targetDigest 一致。现稿 SHA-256 与第 4 版 targetDigest 一致。论文原文、页码及原 PDF 摘要沿用历史批准记录。CI 故障依据本次任务所述 Nat.card 诊断作静态对照，运行结果以 CI 回执为准。",
+    "domains": "设计点和区组分别重标为 Fin v，H 的顶点重标为 Fin n。k、K 在定理 4.1 的可构造参数内遍历。H 可有任意阶和直径，图类由有限、连通、简单、正则和精确最大最短路重数决定。",
+    "nonvacuity": "固定论文 §1.3 的 Fano 设计提供最小可构造实例，定理 4.1 在每个可构造参数处提供候选 H。本次评审还核算了 (k,K)=(3,1) 的 Petersen 图与 (3,2) 的格点图，两例均可独立否证全称命题。",
+    "preparer": "site-publication-10665f5831944c4faf00c25f8fc7993b7f14508f",
+    "reviewer": "site-review-UZnOATjiCxC1IFN9Ee-0cUBGFwHCX4Lt7UHO_aYbT1M",
+    "source_sha256": "e35fb4e18a1983027cacbb1d069e8f2828d5c3d6dcdef0c67a7937e985cb41c0",
+    "target_digest": "130404d0364ccab81cff2436b7e5bf1e233dd2dda6119d657581975c57d087a4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Carlos E. Frasser"
+    ],
+    "locator": "Section 6.4, third item, printed and PDF page 20.",
+    "path": "README.md",
+    "prior_credit": "Carlos E. Frasser gives the construction in Definition 3.1 and poses this classification question in Section 6.4.",
+    "revision": "10665f5831944c4faf00c25f8fc7993b7f14508f",
+    "sha256": "e35fb4e18a1983027cacbb1d069e8f2828d5c3d6dcdef0c67a7937e985cb41c0"
+  },
+  "source_digest": "e35fb4e18a1983027cacbb1d069e8f2828d5c3d6dcdef0c67a7937e985cb41c0",
+  "sources": {
+    "README.md": {
+      "sha256": "e35fb4e18a1983027cacbb1d069e8f2828d5c3d6dcdef0c67a7937e985cb41c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n\ndef frasserSameDegree_IsDesign {v : ℕ} (I : Fin v → Fin v → Prop) (k : ℕ) : Prop :=\n  v = k * (k - 1) + 1 ∧\n  (∀ p q, p ≠ q → ∃! b, I p b ∧ I q b) ∧\n  (∀ b c, b ≠ c → ∃! p, I p b ∧ I p c) ∧\n  (∀ p : Fin v, Nat.card {b : Fin v // I p b} = k) ∧\n  (∀ b : Fin v, Nat.card {p : Fin v // I p b} = k)\n\nabbrev frasserSameDegree_Flag {v : ℕ} (I : Fin v → Fin v → Prop) :=\n  {f : Fin v × Fin v // I f.1 f.2}\n\nabbrev frasserSameDegree_Vertex {v : ℕ} (I : Fin v → Fin v → Prop) (K : ℕ) :=\n  (Fin v × Fin K) ⊕ frasserSameDegree_Flag I\n\nabbrev frasserSameDegree_expansionAdj {v K : ℕ} {I : Fin v → Fin v → Prop} :\n    frasserSameDegree_Vertex I K → frasserSameDegree_Vertex I K → Prop\n  | .inl x, .inl y => x.1 = y.1 ∧ x ≠ y\n  | .inl x, .inr f => x.1 = f.val.1\n  | .inr f, .inl x => x.1 = f.val.1\n  | .inr f, .inr g => f.val.2 = g.val.2 ∧ f ≠ g\n\ndef frasserSameDegree_expansion {v : ℕ} (I : Fin v → Fin v → Prop) (K : ℕ) :\n    SimpleGraph (frasserSameDegree_Vertex I K) where\n  Adj := frasserSameDegree_expansionAdj\n  symm := ⟨by\n    rintro (x | f) (y | g) h\n    · exact ⟨h.1.symm, h.2.symm⟩\n    · exact h\n    · exact h\n    · exact ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨by rintro (x | f) h <;> exact h.2 rfl⟩\n\nnoncomputable def frasserSameDegree_geodesicCount {n : ℕ} (H : SimpleGraph (Fin n)) (x y : Fin n) : ℕ :=\n  Nat.card {w : H.Walk x y // ∀ w' : H.Walk x y, w.length ≤ w'.length}\n\ndef frasserSameDegree_HasMaximumMultiplicity {n : ℕ} (H : SimpleGraph (Fin n)) (K : ℕ) : Prop :=\n  (∀ x y, x ≠ y → ¬ H.Adj x y → frasserSameDegree_geodesicCount H x y ≤ K) ∧\n  (∃ x y, x ≠ y ∧ ¬ H.Adj x y ∧ frasserSameDegree_geodesicCount H x y = K)\n\n\n\ndef wishpool_target_prop : Prop :=\n  ∀ (v k K : ℕ) (I : Fin v → Fin v → Prop),\n    3 ≤ k → 0 < K → frasserSameDegree_IsDesign I k →\n    ∀ (n : ℕ) (H : SimpleGraph (Fin n)),\n      H.Connected →\n      (∀ x : Fin n, Nat.card {y : Fin n // H.Adj x y} = k + K - 1) →\n      frasserSameDegree_HasMaximumMultiplicity H K →\n      ∃ J : Fin v → Fin v → Prop, frasserSameDegree_IsDesign J k ∧ Nonempty (H ≃g frasserSameDegree_expansion J K)\n",
+    "state": "preparing",
+    "target_digest": "130404d0364ccab81cff2436b7e5bf1e233dd2dda6119d657581975c57d087a4"
+  },
+  "target_id": "proposition"
+}
