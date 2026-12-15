@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "46b1ab9559e76f55526bbf7337de21659816cca6c876a83a8ce4d0e18f4c9c62",
-      "source": {
-        "revision": "cdb4e81c6b680737a429f2beae67da0a1ecf6aa5",
-        "path": "README.md",
-        "sha256": "1736f21bf599a2c1d2c05ea32ff5a787be9e626d13270c859cae8e84264a6b3b",
-        "authors": [
-          "Carlos E. Frasser"
-        ],
-        "locator": "Section 6.4, third item, printed and PDF page 20.",
-        "prior_credit": "Carlos E. Frasser gives the construction in Definition 3.1 and poses this classification question in Section 6.4."
-      },
       "reading": {
         "en": {
           "statement": "For every $k$ and $K$ for which the construction is defined, is every finite connected simple graph $H$ that is regular of degree $k+K-1$ and has maximum geodesic multiplicity $K$ isomorphic to the expanded flag graph $G_K(\\mathcal D')$ of some finite symmetric $2$-$(v,k,1)$ design $\\mathcal D'$?",
@@ -35,7 +23,43 @@
           "title": "团展开旗图是否穷尽度数和最大最短路重数相同的正则图？",
           "value": "该问题检验正则度数和最大最短路重数能否在正则图中识别 Frasser 的构造。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "K=1 即基础旗图，k=3 即最低区组大小。相邻对仅有一条最短路，非相邻对必须存在且达到 K。无设计参数时前件不成立。完全图与空图无法满足重数达到条件。",
+        "correspondence": {
+          "conclusion": "H 同构于某个同参数设计 J 的定义 3.1 展开图。证明目标回答“穷尽”，证明否定给出满足全部前件、与任意候选展开图均非同构的 H。",
+          "correspondence": "proposal.clauses 的 excerpt 逐字来自本修订 README.md。Lean 片段逐段取自 Target.lean。各 audit.clauses 对照论文原句及两种译文。固定 README 英文题名、题面、假设与管理详情一致。中文题名、题面和假设取该管理详情的 translations.zh，语义、参数、定界符与数学内容逐项核对。42 个双语题面及假设内的公式均与本地 formulas.json 中的 KaTeX 记录逐项吻合。\n同版管理详情中文题面原串\n对构造有定义的每一组 $k$ 和 $K$，每个度数为 $k+K-1$ 的正则有限连通简单图 $H$ 若最大最短路重数为 $K$，是否都同构于某个有限对称 $2$-$(v,k,1)$ 设计 $\\mathcal D'$ 的展开旗图 $G_K(\\mathcal D')$？\n同版管理详情中文假设原串\n设 $k\\ge 3$ 和 $K\\ge 1$ 为整数，并假设存在有限对称 $2$-$(v,k,1)$ 设计，其中 $v=k(k-1)+1$。设计有 $v$ 个点和 $v$ 个区组。每个区组含 $k$ 个点，每个点属于 $k$ 个区组，两个不同点恰属于一个公共区组，两个不同区组恰交于一点。构造 $G_K(\\mathcal D')$ 时，将每个点替换为大小为 $K$ 的团，将每个旗连到其所属点团的所有顶点，并将同一区组中不同的旗相连。这些边构成全部边集。最大最短路重数是在相异、不相邻的顶点对上取最短路条数的最大值。等于 $K$ 要求上界成立且有一对顶点达到它。",
+          "definitions": "定义 1.1 前定义距离和最短路，定义 1.1 给 K-geodetic 上界。定义 3.1（第 9–10 页）给顶点与三个边类。引理 2.1 给设计关联。定理 4.1(v) 给精确最大重数的比较量。 https://arxiv.org/pdf/2612.17499v1#page=1 https://arxiv.org/pdf/2612.17499v1#page=5 https://arxiv.org/pdf/2612.17499v1#page=9 https://arxiv.org/pdf/2612.17499v1#page=13",
+          "hypotheses": "取 k≥3、K≥1、v=k(k−1)+1，且存在相应有限对称 2-(v,k,1) 设计。H 为任意有限连通简单图，度数为 k+K−1，且在相异不邻端点上取得精确最大值 μ(H)=K。",
+          "reviewer": "site-review-4QmLTXU7XEqEQOEmhU7Tkd7UTgYmm9Yc2IGMaBrkNr0",
+          "scope": "§6.4（印刷与 PDF 第 20 页）有四条未编号陈述，均承接“In particular, it does not prove that:”。\n第一条 “Every regular trigeodetic graph is a clique expansion of a projective-plane flag graph.” 涉及三最短路图的一般表示。本题只在第三条的度数与精确重数配对内量化，也允许 K=3。\n第二条 “Every regular 𝐾-geodetic graph has a BIBD representation.” 涉及一般 BIBD 表示。本站结论明确指定对称 λ=1 设计及定义 3.1 的展开。\n第三条 “The constructed graphs exhaust all possible regular graphs with the same degree and\n        geodesic multiplicity.” 收录。对存在设计的每一组 (v,k,K)，询问给定正则度数和精确最短路重数的图是否穷尽于所构造族。\n第四条 “The resulting graphs are distance-regular.” 涉及构造图的距离正则性。本站 H 的正则条件仅固定顶点度。 https://arxiv.org/pdf/2612.17499v1#page=20\n§6.5 的 Problem 1–5 另列于印刷与 PDF 第 21 页，以下范围均属于相邻条目。本记录的唯一来源条目是 §6.4 第三条。\nProblem 1 “Investigate whether other incidence structures with controlled pairwise intersections can produce\ngeodetic base graphs suitable for clique expansion.” 涉及其他关联结构和可展开的测地基础图。\nProblem 2 “Replace each point by a graph other than a complete graph. The objective would be to determine\nwhich replacement graphs preserve distance and permit a prescribed number of shortest-path lifts.” 涉及一般点替换图和距离保持。\nProblem 3 “Study the automorphism group of 𝐺𝐾 (𝒟) and determine the extent to which the automorphisms of\nthe underlying BIBD extend to automorphisms of the expanded graph.” 涉及自同构群与设计自同构的延拓。\nProblem 4 “Investigate vertex-connectivity, edge-connectivity, girth, and other structural properties of the\nconstructed families.” 涉及连通度、围长等构造图性质。固定档案标识 L4H-20261214-224145-27FB-ExpandedFlagGraphConnectivityAndGirth，登记的书面范围为 κ(G_K)=k、λ(G_K)=min(k+K−1,k(k−1))、girth(G_K)=3，并披露两项绑定仍未完成审计。\nProblem 5 “A particularly interesting question is whether the numerical parameters (𝑣, 𝑘, 𝜆, 𝐾) can be used to\nidentify structural restrictions on other regular 𝐾-geodetic graphs.” 涉及设计参数对其他图的一般结构限制。本站只判断一个已指定的候选族是否穷尽同度同重数图。 https://arxiv.org/pdf/2612.17499v1#page=21",
+          "source_statement": "Carlos E. Frasser, From Projective Planes to Symmetric Designs: Regular K-Geodetic Graphs via Clique-Expansion of Flag Graphs, arXiv:2612.17499v1 (2026)。§6.4 第三条（印刷及 PDF 第 20 页） “The constructed graphs exhaust all possible regular graphs with the same degree and\n        geodesic multiplicity.”。固定 PDF SHA-256 c99a51b8ffbaafd097a0f574dbedea6c79c668af588df73b40d882697e429641。 https://arxiv.org/pdf/2612.17499v1#page=20"
+        },
+        "dependencies": "同版坐标由 review-context.json 与 frozen-admin.json 对账，admin-current.json 与后者字节相同。Target.lean、SubmittedTarget.lean 与 content.leanStatement 字节相同，并核对 SHA-256、题号和仓库 URL。静态评审依赖固定 PDF、paper.txt、dossier.md、identity.json、双语管理详情和公式渲染记录。",
+        "domains": "设计点和区组分别重标为 Fin v，H 的顶点重标为 Fin n。k、K 在定理 4.1 的可构造参数内遍历。H 可有任意阶和直径，图类由有限、连通、简单、正则和精确最大最短路重数决定。",
+        "evidence": {
+          "audit_sha256": "69bb6570f932947e0cadf281fd49f6ba2c2a2f7840476e2cdd8e80128c223c08",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3733a26abcd0530af8c1cd9c40f2a01ba19d81bc4302fd15f4380b02777e3244"
+        },
+        "nonvacuity": "固定论文 §1.3 的 Fano 设计提供最小可构造实例，定理 4.1 在每个可构造参数处提供候选 H。本次评审还核算了 (k,K)=(3,1) 的 Petersen 图与 (3,2) 的格点图，两例均可独立否证全称命题。",
+        "preparer": "site-publication-cdb4e81c6b680737a429f2beae67da0a1ecf6aa5",
+        "reviewer": "site-review-4QmLTXU7XEqEQOEmhU7Tkd7UTgYmm9Yc2IGMaBrkNr0",
+        "source_sha256": "1736f21bf599a2c1d2c05ea32ff5a787be9e626d13270c859cae8e84264a6b3b",
+        "target_digest": "46b1ab9559e76f55526bbf7337de21659816cca6c876a83a8ce4d0e18f4c9c62"
+      },
+      "source": {
+        "authors": [
+          "Carlos E. Frasser"
+        ],
+        "locator": "Section 6.4, third item, printed and PDF page 20.",
+        "path": "README.md",
+        "prior_credit": "Carlos E. Frasser gives the construction in Definition 3.1 and poses this classification question in Section 6.4.",
+        "revision": "cdb4e81c6b680737a429f2beae67da0a1ecf6aa5",
+        "sha256": "1736f21bf599a2c1d2c05ea32ff5a787be9e626d13270c859cae8e84264a6b3b"
+      },
+      "state": "ready",
+      "target_digest": "46b1ab9559e76f55526bbf7337de21659816cca6c876a83a8ce4d0e18f4c9c62"
     }
   }
 }
