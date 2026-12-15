@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-072342-328B-FrasserSameDegreeGeodesicMultiplicityClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "46b1ab9559e76f55526bbf7337de21659816cca6c876a83a8ce4d0e18f4c9c62",
+      "source": {
+        "revision": "cdb4e81c6b680737a429f2beae67da0a1ecf6aa5",
+        "path": "README.md",
+        "sha256": "1736f21bf599a2c1d2c05ea32ff5a787be9e626d13270c859cae8e84264a6b3b",
+        "authors": [
+          "Carlos E. Frasser"
+        ],
+        "locator": "Section 6.4, third item, printed and PDF page 20.",
+        "prior_credit": "Carlos E. Frasser gives the construction in Definition 3.1 and poses this classification question in Section 6.4."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $k$ and $K$ for which the construction is defined, is every finite connected simple graph $H$ that is regular of degree $k+K-1$ and has maximum geodesic multiplicity $K$ isomorphic to the expanded flag graph $G_K(\\mathcal D')$ of some finite symmetric $2$-$(v,k,1)$ design $\\mathcal D'$?",
+          "title": "Do clique-expanded flag graphs exhaust the regular graphs with the same degree and maximum geodesic multiplicity?",
+          "value": "The question asks whether degree and maximum geodesic multiplicity suffice to recognize Frasser’s construction among regular graphs."
+        },
+        "zh": {
+          "statement": "对构造有定义的每一组 $k$ 和 $K$，每个度数为 $k+K-1$ 的正则有限连通简单图 $H$ 若最大最短路重数为 $K$，是否都同构于某个有限对称 $2$-$(v,k,1)$ 设计 $\\mathcal D'$ 的展开旗图 $G_K(\\mathcal D')$？",
+          "title": "团展开旗图是否穷尽度数和最大最短路重数相同的正则图？",
+          "value": "该问题检验正则度数和最大最短路重数能否在正则图中识别 Frasser 的构造。"
+        }
+      }
+    }
+  }
 }
