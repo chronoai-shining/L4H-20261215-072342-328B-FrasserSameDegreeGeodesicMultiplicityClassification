@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "46b1ab9559e76f55526bbf7337de21659816cca6c876a83a8ce4d0e18f4c9c62",
+      "target_digest": "130404d0364ccab81cff2436b7e5bf1e233dd2dda6119d657581975c57d087a4",
       "source": {
-        "revision": "cdb4e81c6b680737a429f2beae67da0a1ecf6aa5",
+        "revision": "10665f5831944c4faf00c25f8fc7993b7f14508f",
         "path": "README.md",
-        "sha256": "1736f21bf599a2c1d2c05ea32ff5a787be9e626d13270c859cae8e84264a6b3b",
+        "sha256": "e35fb4e18a1983027cacbb1d069e8f2828d5c3d6dcdef0c67a7937e985cb41c0",
         "authors": [
           "Carlos E. Frasser"
         ],
