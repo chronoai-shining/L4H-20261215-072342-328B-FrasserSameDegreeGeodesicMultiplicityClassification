@@ -32,7 +32,7 @@ def frasserSameDegree_expansion {v : ℕ} (I : Fin v → Fin v → Prop) (K : �
     · exact ⟨h.1.symm, h.2.symm⟩⟩
   loopless := ⟨by rintro (x | f) h <;> exact h.2 rfl⟩
 
-def frasserSameDegree_geodesicCount {n : ℕ} (H : SimpleGraph (Fin n)) (x y : Fin n) : ℕ :=
+noncomputable def frasserSameDegree_geodesicCount {n : ℕ} (H : SimpleGraph (Fin n)) (x y : Fin n) : ℕ :=
   Nat.card {w : H.Walk x y // ∀ w' : H.Walk x y, w.length ≤ w'.length}
 
 def frasserSameDegree_HasMaximumMultiplicity {n : ℕ} (H : SimpleGraph (Fin n)) (K : ℕ) : Prop :=
